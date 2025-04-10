@@ -1,6 +1,6 @@
-from flask import Flask
+from flask import Flask, jsonify, request
 from pets import get_pets, pet_details, pet_filter, create_pet, delete_pet
-
+from question import submit_questionnaire
 app = Flask(__name__)
 
 petData = [
@@ -29,6 +29,10 @@ def add_pet():
 def remove_pet(pet_id):
     return delete_pet(pet_id)
 
+@app.route('/api/adoption-form', methods=['POST'])
+def submit_adoption_form():
+    data = request.get_json()
 
+    return submit_questionnaire(data)
 if __name__ == '__main__':
     app.run(debug=True)
