@@ -1,3 +1,4 @@
+"pets.py"
 from flask import jsonify, request
 
 
@@ -9,10 +10,12 @@ petData = [
 
 #returning all pets
 def get_pets():
+    "get all pet data"
     return jsonify(petData)
 
 #returning pet by specific ID
 def pet_details(pet_id):
+    "get id for specific pet"
     filtered_pet = [pet for pet in petData if pet['id'] == pet_id]
     if filtered_pet:
         return jsonify(filtered_pet)
@@ -20,6 +23,7 @@ def pet_details(pet_id):
 
 #Dynamic filter, if no argument of field is passed it will not filter by that field
 def pet_filter():
+    "dynamic filter for pet data"
     name = request.args.get('name')
     breed = request.args.get('breed')
     temperament = request.args.get('temperament')
@@ -38,6 +42,7 @@ def pet_filter():
 
 #create pet, ID will auto increment to next unused ID
 def create_pet():
+    "admin create pet"
     new_pet = request.get_json()
     name = new_pet.get('name')
     breed = new_pet.get('breed')
@@ -53,6 +58,7 @@ def create_pet():
 
 #Delete pet by ID
 def delete_pet(pet_id):
+    "delete pet by id"
     pet_to_delete = next((pet for pet in petData if pet['id'] == pet_id), None)
 
     if pet_to_delete:
