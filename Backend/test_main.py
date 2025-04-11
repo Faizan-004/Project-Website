@@ -1,0 +1,63 @@
+import pytest
+from main import app, petData
+
+@pytest.fixture
+def client():
+    with app.test_client() as test_client:
+        yield test_client
+
+def test_get_pets(client):
+    response = client.get('/api/pets/all')
+    data = response.get_json()
+    assert len(data) == len(petData)
+
+def test_get_pet_by_id(client):
+    response = client.get('/api/pets/1')
+    data = response.get_json()
+    assert data[0]['id'] == 1
+
+def test_get_pet_by_invalid_id(client):
+    response = client.get('/api/pets/999')
+    data = response.get_json()
+    assert data['error'] == "No pets found with the given ID"
+
+def test_get_pets_by_filter(client):
+    response = client.get('/api/pets?name=Fluffy&breed=cat&temperament=2')
+    data = response.get_json()
+    assert data[0]['name'] == "Fluffy"
+
+def test_get_pets_by_invalid_filter(client):
+    response = client.get('/api/pets?name=Fluffy&breed=dog')
+    data = response.get_json()
+    assert data['error'] == "No pets found under those parameters"
+
+def test_create_pet(client):
+    new_pet = {
+        "name": "Buddy",
+        "breed": "beagle",
+        "temperament": 6,
+        "picture_url": "url4"
+    }
+    response = client.post('/api/pets', json=new_pet)
+    data = response.get_json()
+    assert data['name'] == "Buddy"
+
+def test_create_pet_missing_data(client):
+    new_pet = {
+        "name": "Buddy",
+        "breed": "beagle",
+        "temperament": 6
+    }
+    response = client.post('/api/pets', json=new_pet)
+    data = response.get_json()
+    assert data['error'] == 'all areas are required'
+
+def test_delete_pet(client):
+    response = client.delete('/api/pets/1')
+    data = response.get_json()
+    assert data['message'] == "Pet with ID 1 has been deleted."
+
+def test_delete_pet_not_found(client):
+    response = client.delete('/api/pets/999')
+    data = response.get_json()
+    assert data['error'] == "Pet not found"
