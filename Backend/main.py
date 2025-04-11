@@ -1,4 +1,4 @@
-from flask import Flask, request
+from flask import Flask
 from pets import get_pets, pet_details, pet_filter, create_pet, delete_pet
 from question import submit_questionnaire
 app = Flask(__name__)
