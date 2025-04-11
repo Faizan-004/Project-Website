@@ -1,12 +1,12 @@
-from flask import Flask, jsonify, request
+from flask import Flask, request
 from pets import get_pets, pet_details, pet_filter, create_pet, delete_pet
 from question import submit_questionnaire
 app = Flask(__name__)
 
 petData = [
-    {"id": 1, "name": "Fluffy", "breed": "cat", "temperament": 2, "pictureUrl": "url1"},
-    {"id": 2, "name": "Stella", "breed": "lab", "temperament": 7, "pictureUrl": "url2"},
-    {"id": 3, "name": "Frank", "breed": "golden retriever", "temperament": 5, "pictureUrl": "url3"}
+    {"id": 1, "name": "Fluffy", "breed": "cat", "temperament": 2, "picture_url": "url1"},
+    {"id": 2, "name": "Stella", "breed": "lab", "temperament": 7, "picture_url": "url2"},
+    {"id": 3, "name": "Frank", "breed": "golden retriever", "temperament": 5, "picture_url": "url3"}
 ]
 
 @app.route('/api/pets/all', methods=['GET'])
@@ -25,14 +25,13 @@ def filter_all():
 def add_pet():
     return create_pet()
 
-@app.route('/api/pets/<int:pet_id>', methods=['DELETE'])    
+@app.route('/api/pets/<int:pet_id>', methods=['DELETE'])
 def remove_pet(pet_id):
     return delete_pet(pet_id)
 
 @app.route('/api/adoption-form', methods=['POST'])
 def submit_adoption_form():
-    data = request.get_json()
+    return submit_questionnaire()
 
-    return submit_questionnaire(data)
 if __name__ == '__main__':
     app.run(debug=True)
