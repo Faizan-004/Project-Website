@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 "test_main.py"
 #import pytest
 from main import app, petData
@@ -5,6 +6,13 @@ from main import app, petData
 #@pytest.fixture
 def flask_test_client():
     "test client"
+=======
+import pytest
+from main import app, petData
+
+@pytest.fixture
+def client_fixture():
+>>>>>>> b2ec2555df7d153571c068152d3db43417d4beff
     with app.test_client() as client:
         yield client
 
