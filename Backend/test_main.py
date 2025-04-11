@@ -1,10 +1,10 @@
 import pytest
-from alt_main import app, petData
+from main import app, petData
 
 @pytest.fixture
 def client():
-    with app.test_client() as client:
-        yield client
+    with app.test_client() as test_client:
+        yield test_client
 
 def test_get_pets(client):
     response = client.get('/api/pets/all')
@@ -36,7 +36,7 @@ def test_create_pet(client):
         "name": "Buddy",
         "breed": "beagle",
         "temperament": 6,
-        "pictureUrl": "url4"
+        "picture_url": "url4"
     }
     response = client.post('/api/pets', json=new_pet)
     data = response.get_json()
