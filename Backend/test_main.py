@@ -1,7 +1,7 @@
 #import pytest
 from main import app, petData
 
-@pytest.fixture
+#@pytest.fixture
 def flask_test_client():
     with app.test_client() as client:
         yield client
