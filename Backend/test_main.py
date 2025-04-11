@@ -1,8 +1,8 @@
 # pylint: disable=redefined-outer-name
-#import pytest
+import pytest
 from main import app, petData
 
-#@pytest.fixture
+@pytest.fixture
 def client_fixture():
     with app.test_client() as client:
         yield client
