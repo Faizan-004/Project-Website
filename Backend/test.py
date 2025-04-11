@@ -2,7 +2,7 @@ import sqlite3
 from notifications import app
 #from bookmarks import bookmarks
 
-def flask_test_client():
+def client_fixture():
     with app.test_client() as client:
         yield client
 
