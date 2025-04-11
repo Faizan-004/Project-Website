@@ -1,3 +1,5 @@
+#pylint: disable=redefined-outer-name
+
 import sqlite3
 from notifications import app
 #from bookmarks import bookmarks
