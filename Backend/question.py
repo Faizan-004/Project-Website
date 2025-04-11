@@ -14,18 +14,18 @@ def submit_questionnaire():
         notif_questionnaire(0)
         return jsonify({"error": "All questions must be answered."}), 400
     #rejection
-    if not hasidandaddress:
-        notif_questionnaire(0)
-        return jsonify({
-            "status": "rejected",
-            "reason": "A valid government ID and proof of address are required."
-        }), 403
-    #rejection
     if not over18 and not hasidandaddress:
         notif_questionnaire(0)
         return jsonify({
             "status": "rejected",
             "reason": "You must be at least 18 years old and provide valid ID/address."
+        }), 403
+    #rejection
+    if not hasidandaddress:
+        notif_questionnaire(0)
+        return jsonify({
+            "status": "rejected",
+            "reason": "A valid government ID and proof of address are required."
         }), 403
     notif_questionnaire(1)  # 1 indicates successful submission
     return jsonify({
@@ -33,3 +33,7 @@ def submit_questionnaire():
         "message": "Your adoption form was submitted successfully",
         "data": data
     }), 200
+@app.route('/submit_questionnaire', methods=['POST'])
+def route_submit_questionnaire():
+    "route for testing"
+    return submit_questionnaire()
