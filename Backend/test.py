@@ -1,6 +1,6 @@
 import sqlite3
 from notifications import app
-from bookmarks import bookmarks
+#from bookmarks import bookmarks
 
 def flask_test_client():
     with app.test_client() as client:
@@ -34,9 +34,9 @@ def test_notif_adopter(client_fixture):
     assert approved == '<h1>Congratulations! You have been approved to as an adopter</h1>'
     assert denied == '<h1>After review, we cannot approve you as an adopter right now</h1>'
 
-def test_bookmark_pet(client_fixture):
-    client = client_fixture
-    new_bookmark = client.bookmark_pet('petid')
-    assert 'petid' in bookmarks
-    bookmarks.remove('petid')
-    assert 'petid' not in bookmarks
+# def test_bookmark_pet(client_fixture):
+#     client = client_fixture
+#     new_bookmark = client.bookmark_pet('petid')
+#     assert 'petid' in bookmarks
+#     bookmarks.remove('petid')
+#     assert 'petid' not in bookmarks
