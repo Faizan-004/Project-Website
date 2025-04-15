@@ -1,5 +1,5 @@
-import pytest
 import sqlite3
+import pytest
 from bookmarks import app, bookmarks
 
 @pytest.fixture
@@ -8,7 +8,7 @@ def client():
     with app.test_client() as client:
         yield client
 def test_bookmark_pet(client):
-    new_bookmark = client.bookmark_pet('petid'):
+    new_bookmark = client.bookmark_pet('petid')
     assert 'petid' in bookmarks
     bookmarks.remove('petid')
     assert 'petid' not in bookmarks 

@@ -1,12 +1,8 @@
-import pytest
 import sqlite3
+import pytest
 from notifications import app
 
 @pytest.fixture
-def client():
-    app.testing = True
-    with app.test_client() as client:
-        yield client
 def test_notif_adopt(client):
     approved = client.notif_adopt(1)
     denied = client.notif_adopt(0)
