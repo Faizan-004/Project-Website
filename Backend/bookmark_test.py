@@ -1,3 +1,4 @@
+# pylint: disable=redefined-outer-name
 import pytest
 from bookmarks import app
 
@@ -15,7 +16,7 @@ def test_add_bookmark(client_fixture):
     }
     response = client.post('/bookmarks/', json=new_bookmark)
     data = response.get_json()
-    assert data['message'] == 'Bookmark added successfully'
+    assert data['message'] == 'Bookmark added'
 
 def test_add_bookmark_missing_data(client_fixture):
     "Test adding a bookmark with missing user_id or pet_id"

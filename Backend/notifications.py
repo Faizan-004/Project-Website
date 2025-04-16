@@ -1,6 +1,5 @@
-"notifications.py"
-from flask import Flask, request, jsonify
 import sqlite3
+from flask import Flask, request, jsonify
 app = Flask(__name__)
 
 def get_db_connection():
@@ -28,7 +27,7 @@ def notification():
             pet = conn.execute("SELECT name FROM pets WHERE id = ?", (pet_id,)).fetchone()
             pet_name = pet['name'] if pet else ''
             conn.close()
-        except Exception as e:
+        except sqlite3.Error as e:
             print(f"Error fetching pet: {e}")
             return jsonify({'error': 'Internal server error'}), 500
 
@@ -66,7 +65,7 @@ def notification():
             'status': accept_refuse,
             'notification_message': message
         }), 201
-    except Exception as e:
+    except sqlite3.Error as e:
         print(f"Error inserting notification: {e}")
         return jsonify({'error': 'Database insertion failed'}), 500
 

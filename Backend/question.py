@@ -43,7 +43,7 @@ def submit_questionnaire():
             return jsonify({'error': 'Questionnaire already submitted for this user'}), 409
 
         # Insert new questionnaire into the database
-        cursor.execute(''' 
+        cursor.execute('''
             INSERT INTO questionnaire (user_id, age, ownedpetbefore, govid, address, approval)
             VALUES (?, ?, ?, ?, ?, ?)
         ''', (user_id, age, ownedpetbefore, govid, address, auto_approval))
@@ -83,7 +83,8 @@ def update_approval(user_id):
             return jsonify({'error': 'Questionnaire not found'}), 404
 
         # Update the approval status
-        cursor.execute('UPDATE questionnaire SET approval = ? WHERE user_id = ?', (approval, user_id))
+        cmd = 'UPDATE questionnaire SET approval = ? WHERE user_id = ?'
+        cursor.execute(cmd, (approval, user_id))
         conn.commit()
         conn.close()
 

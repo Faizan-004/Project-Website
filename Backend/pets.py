@@ -1,5 +1,5 @@
-from flask import jsonify, request
 import sqlite3
+from flask import jsonify, request
 
 def get_db_connection():
     conn = sqlite3.connect('pets_adoption.db')
@@ -90,7 +90,7 @@ def create_pet():
 
     if not name or not breed or not age or not temperament or not picture_url:
         return jsonify({'error': 'All areas are required'}), 400
-    
+
     conn = get_db_connection()
     cursor = conn.cursor()
     try:

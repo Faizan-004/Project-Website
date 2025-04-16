@@ -24,14 +24,16 @@ def test_create_notification_invalid_type(client_fixture):
 def test_create_adoption_notification_accept(client_fixture):
     "Test creating a valid adoption notification (accept)"
     client = client_fixture
-    response = client.post('/notifications/?n_type=adoption&user_id=1&pet_id=1&accept_refuse=accept')
+    route = '/notifications/?n_type=adoption&user_id=1&pet_id=1&accept_refuse=accept'
+    response = client.post(route)
     data = response.get_json()
     assert 'officially adopted' in data['notification_message']
 
 def test_create_adoption_notification_refuse(client_fixture):
     "Test creating an adoption notification (refuse)"
     client = client_fixture
-    response = client.post('/notifications/?n_type=adoption&user_id=1&pet_id=1&accept_refuse=refuse')
+    route = '/notifications/?n_type=adoption&user_id=1&pet_id=1&accept_refuse=refuse'
+    response = client.post(route)
     data = response.get_json()
     assert data['notification_message'] == 'This pet is currently unavailable for adoption.'
 
@@ -45,7 +47,8 @@ def test_create_questionnaire_notification_accept(client_fixture):
 def test_create_questionnaire_approval_refuse(client_fixture):
     "Test creating a questionnaire approval notification (refuse)"
     client = client_fixture
-    response = client.post('/notifications/?n_type=questionnaire_approval&user_id=1&accept_refuse=refuse')
+    route = '/notifications/?n_type=questionnaire_approval&user_id=1&accept_refuse=refuse'
+    response = client.post(route)
     data = response.get_json()
     assert data['notification_message'] == 'We cannot approve you as an adopter at this time.'
 
@@ -62,4 +65,3 @@ def test_get_notifications_no_notifications(client_fixture):
     response = client.get('/notifications/9999')
     data = response.get_json()
     assert data['error'] == 'No notifications found'
-    

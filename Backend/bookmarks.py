@@ -1,5 +1,6 @@
-from flask import Flask, request, jsonify
 import sqlite3
+from flask import Flask, request, jsonify
+
 
 app = Flask(__name__)
 
@@ -21,13 +22,11 @@ def add_bookmark():
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
-        
         # Insert bookmark into the database
         cursor.execute('INSERT INTO bookmarks (user_id, pet_id) VALUES (?, ?)', (user_id, pet_id))
         conn.commit()
         conn.close()
-        
-        return jsonify({'message': 'Bookmark added successfully', 'user_id': user_id, 'pet_id': pet_id}), 201
+        return jsonify({'message': 'Bookmark added', 'user_id': user_id, 'pet_id': pet_id}), 201
 
     except sqlite3.Error as e:
         print(f"Database error: {e}")
@@ -53,7 +52,7 @@ def get_user_bookmarks(user_id):
     except sqlite3.Error as e:
         print(f"Database error: {e}")
         return jsonify({'error': 'Internal Server Error'}), 500
-    
+
 @app.route('/bookmarks/', methods=['DELETE'])
 def delete_bookmark():
     "Delete a bookmark for a user and a pet"
@@ -83,4 +82,3 @@ def delete_bookmark():
 
 if __name__ == "__main__":
     app.run(debug=True)
-    
