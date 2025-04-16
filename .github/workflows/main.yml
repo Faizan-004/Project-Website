@@ -59,4 +59,4 @@ jobs:
       # Delete the temporary pets_adoption.db after tests
       - name: Clean up the database
         run: |
-          rm Backend/pets_adoption.db
+          rm pets_adoption.db
