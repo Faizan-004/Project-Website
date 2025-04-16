@@ -13,8 +13,8 @@ def get_db_connection():
 def create_adoption():
     "Create a new adoption request with approval left empty (NULL)"
     data = request.get_json()
-    user_id = data.get('user_id')
     pet_id = data.get('pet_id')
+    user_id = data.get('user_id')
 
     if not user_id or not pet_id:
         return jsonify({'error': 'user_id and pet_id are required'}), 400

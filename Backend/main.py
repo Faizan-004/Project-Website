@@ -1,6 +1,5 @@
 from flask import Flask
 from pets import get_pets, pet_details, pet_filter, create_pet, delete_pet
-from question import submit_questionnaire
 app = Flask(__name__)
 
 @app.route('/api/pets/all', methods=['GET'])
@@ -27,11 +26,6 @@ def add_pet():
 def remove_pet(pet_id):
     "remove pet when adopted"
     return delete_pet(pet_id)
-
-@app.route('/api/adoption-form', methods=['POST'])
-def submit_adoption_form():
-    "submit questionnaire"
-    return submit_questionnaire()
 
 if __name__ == '__main__':
     app.run(debug=True)

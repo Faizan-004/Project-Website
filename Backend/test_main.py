@@ -38,7 +38,7 @@ def test_get_pets_by_filter(client_fixture):
 def test_get_pets_by_invalid_filter(client_fixture):
     "Test filtering pets by invalid parameters"
     client = client_fixture
-    response = client.get('/api/pets?name=Fluffy&breed=dog') 
+    response = client.get('/api/pets?name=Fluffy&breed=dog')
     data = response.get_json()
     assert data['error'] == "No pets found under those parameters"
 

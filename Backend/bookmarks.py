@@ -16,13 +16,13 @@ def add_bookmark():
     user_id = request.json.get('user_id')
     pet_id = request.json.get('pet_id')
 
-    if not user_id or not pet_id:
+    if not pet_id or not user_id:
         return jsonify({'error': 'user_id and pet_id are required'}), 400
 
     try:
+        # Insert bookmark into the database
         conn = get_db_connection()
         cursor = conn.cursor()
-        # Insert bookmark into the database
         cursor.execute('INSERT INTO bookmarks (user_id, pet_id) VALUES (?, ?)', (user_id, pet_id))
         conn.commit()
         conn.close()

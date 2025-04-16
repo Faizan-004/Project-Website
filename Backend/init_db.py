@@ -59,7 +59,7 @@ def insert_sample_pets(conn):
     pet_data=[
     {"id": 1, "name": "Fluffy", "breed": "cat", "age": 7, "temperament": 2, "picture_url": "url1"},
     {"id": 2, "name": "Stella", "breed": "lab", "age": 1, "temperament": 7, "picture_url": "url2"},
-    {"id": 3, "name": "Frank", "breed": "golden retriever", "age": 4, "temperament": 5, "picture_url": "url3"}]
+    {"id": 3, "name": "Frank", "breed": "husky", "age": 4, "temperament": 5, "picture_url": "url3"}]
 
     values = [
         (pet["name"], pet["breed"], pet["age"], pet["temperament"], pet["picture_url"])
@@ -86,7 +86,7 @@ def insert_sample_users(conn):
     cursor.executemany(
         "INSERT INTO users (username, password) VALUES (?, ?)",
         values)
- 
+
     # Commit changes
     conn.commit()
 

@@ -1,9 +1,7 @@
-from flask import Flask, request, jsonify
 import sqlite3
+from flask import Flask, request, jsonify
 
 app = Flask(__name__)
-
-# Function to get a database connection
 def get_db_connection():
     conn = sqlite3.connect('pets_adoption.db')
     conn.row_factory = sqlite3.Row

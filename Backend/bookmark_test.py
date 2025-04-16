@@ -49,7 +49,7 @@ def test_delete_bookmark(client_fixture):
     client = client_fixture
     # First, add a bookmark to be deleted
     client.post('/bookmarks/', json={"user_id": 1, "pet_id": 2})
-    
+
     # Now, delete the bookmark
     response = client.delete('/bookmarks/', json={"user_id": 1, "pet_id": 2})
     data = response.get_json()
