@@ -31,7 +31,8 @@ def create_tables(conn):
             age INTEGER,
             ownedpetbefore INTEGER,
             govid INTEGER,
-            address TEXT   
+            address TEXT,
+            approval INTEGER 
         )
     ''')
     cursor.execute('''

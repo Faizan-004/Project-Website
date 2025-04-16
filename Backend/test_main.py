@@ -1,3 +1,4 @@
+# pylint: disable=redefined-outer-name
 import pytest
 from main import app
 
@@ -80,4 +81,3 @@ def test_delete_pet_not_found(client_fixture):
     response = client.delete('/api/pets/999')
     data = response.get_json()
     assert data['error'] == "Pet not found"
-

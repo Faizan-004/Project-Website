@@ -1,3 +1,4 @@
+# pylint: disable=redefined-outer-name
 import pytest
 from notifications import app
 
@@ -61,3 +62,4 @@ def test_get_notifications_no_notifications(client_fixture):
     response = client.get('/notifications/9999')
     data = response.get_json()
     assert data['error'] == 'No notifications found'
+    
