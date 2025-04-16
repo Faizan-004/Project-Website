@@ -1,0 +1,97 @@
+import sqlite3
+
+def create_tables(conn):
+    cursor = conn.cursor()
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS pets (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT,
+            breed TEXT,
+            age INTEGER,
+            temperament INTEGER,
+            pictureUrl TEXT
+        )
+    ''')
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE,
+            password TEXT
+        )
+    ''')
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS bookmarks (
+            user_id INTEGER,
+            pet_id INTEGER
+        )
+    ''')
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS questionnaire (
+            user_id INTEGER,
+            age INTEGER,
+            ownedpetbefore INTEGER,
+            govid INTEGER,
+            address TEXT   
+        )
+    ''')
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS adoptions (
+            user_id INTEGER,
+            pet_id INTEGER,
+            approval INTEGER
+        )
+    ''')
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS notifications (
+            user_id INTEGER,
+            n_type TEXT,
+            accept_refuse TEXT,
+            message TEXT
+        )
+    ''')
+    
+    conn.commit()
+
+def insert_sample_pets(conn):
+    cursor = conn.cursor()
+    petData = [
+    {"id": 1, "name": "Fluffy", "breed": "cat", "age": 7, "temperament": 2, "picture_url": "url1"},
+    {"id": 2, "name": "Stella", "breed": "lab", "age": 1, "temperament": 7, "picture_url": "url2"},
+    {"id": 3, "name": "Frank", "breed": "golden retriever", "age": 4, "temperament": 5, "picture_url": "url3"}]
+
+    values = [
+        (pet["name"], pet["breed"], pet["age"], pet["temperament"], pet["picture_url"])
+        for pet in petData]
+
+    cursor.executemany(
+        "INSERT INTO pets (name, breed, age, temperament, pictureUrl) VALUES (?, ?, ?, ?, ?)",
+        values
+    )
+
+    conn.commit()
+def insert_sample_users(conn):
+    userData = [
+        {"username": "alice", "password": "password123"},
+        {"username": "bob", "password": "hunter2"},
+        {"username": "carol", "password": "qwerty123"},
+        {"username": "dave", "password": "idk"},
+        {"username": "admin", "password": "secret"}
+    ]
+
+    cursor = conn.cursor()
+    values = [(user["username"], user["password"]) for user in userData]
+
+    cursor.executemany(
+        "INSERT INTO users (username, password) VALUES (?, ?)",
+        values
+    )
+    
+    # Commit changes
+    conn.commit()
+
+if __name__ == "__main__":
+    conn = sqlite3.connect('pets_adoption.db')
+    create_tables(conn)
+    insert_sample_pets(conn)
+    insert_sample_users(conn)
+    conn.close()

@@ -1,14 +1,7 @@
-"all imports. from flask and other files"
 from flask import Flask
 from pets import get_pets, pet_details, pet_filter, create_pet, delete_pet
 from question import submit_questionnaire
 app = Flask(__name__)
-
-petData = [
-    {"id": 1, "name": "Fluffy", "breed": "cat", "temperament": 2, "picture_url": "url1"},
-    {"id": 2, "name": "Stella", "breed": "lab", "temperament": 7, "picture_url": "url2"},
-    {"id": 3, "name": "Frank", "breed": "golden retriever", "temperament": 5, "picture_url": "url3"}
-]
 
 @app.route('/api/pets/all', methods=['GET'])
 def all_pets():
