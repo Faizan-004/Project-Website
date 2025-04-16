@@ -51,7 +51,7 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       # Run init_db.py to create a temporary database
       - name: Initialize database
-        run: python init_db.py
+        run: python Backend/init_db.py
       # Run pytest on your pulled codebase
       - name: Test with pytest
         run: |
