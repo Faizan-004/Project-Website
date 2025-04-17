@@ -1,3 +1,5 @@
+#pylint: disable=duplicate-code
+#this was causing serious issues when it shouldn't
 import sqlite3
 from flask import jsonify, request
 
