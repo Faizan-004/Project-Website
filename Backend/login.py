@@ -3,7 +3,7 @@ import bcrypt
 import sqlite3
 
 def get_db_connection():
-    conn = sqlite3.connect('database')
+    conn = sqlite3.connect('pets_adoption.db')
     conn.row_factory = sqlite3.Row  # Allows accessing columns by name
     return conn
 
