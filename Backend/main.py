@@ -1,6 +1,9 @@
 from flask import Flask
+from flasgger import Swagger
 from pets import get_pets, pet_details, pet_filter, create_pet, delete_pet
 app = Flask(__name__)
+
+swagger = Swagger(app)
 
 @app.route('/api/pets/all', methods=['GET'])
 def all_pets():
