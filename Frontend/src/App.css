@@ -1,0 +1,55 @@
+/* src/styles.css */
+
+/* Global styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+  }
+  
+  /* Navbar styles */
+  .navbar {
+    background-color: #4CAF50;
+    padding: 10px;
+  }
+  
+  /* Container for pet cards */
+  .pets-list {
+    padding: 20px;
+  }
+  
+  /* Flexbox for easy alignment of pet cards */
+  .pet-list-container {
+    display: flex;
+    flex-wrap: wrap;  /* Allows wrapping to the next line if there's not enough space */
+    justify-content: space-around;  /* Align items with space between them */
+  }
+  
+  /* Individual pet card styles */
+  .pet-card {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    margin: 10px;
+    background-color: white;
+    text-align: center;  /* Center-aligns text inside the card */
+    width: 200px;  /* Set a fixed width */
+  }
+  
+  /* Image styles */
+  .pet-image {
+    width: 100%;  /* Make image occupy full width of the card */
+    height: 150px;  /* Give a fixed height to all images */
+    object-fit: cover;  /* Ensures the image covers the area while preserving aspect ratio */
+  }
+  
+  /* Button styles */
+  .select-btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }

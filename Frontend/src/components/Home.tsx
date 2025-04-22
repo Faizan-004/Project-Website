@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 const Home: React.FC = () => {
     return (
-    <div class="container">
+    <div className="container">
        <div>
             <h1>Welcome to the Pet Adoption Website!</h1>
             <p>Find the perfect pet for you.</p>
