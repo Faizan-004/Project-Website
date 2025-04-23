@@ -6,13 +6,15 @@ const Home: React.FC = () => {
     return (
     <div className="container">
        <div>
-            <h1>Welcome to the Pet Adoption Website!</h1>
+            <h1>Welcome to the Pet Adoption Company!!</h1>
             <p>Find the perfect pet for you.</p>
+            {/*
             <Link to="/login">
                 <button style={{ padding: '10px 20px', fontSize: '16px' }}>
                     Login
                 </button>
             </Link>
+            */}
         </div>
     </div>
     );

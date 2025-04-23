@@ -1,9 +1,9 @@
 :root {
-    --primary-color: #3498db;
+    --primary-color: #000000;
     --secondary-color: #2c3e50;
     --text-color: #333333;
-    --background-color: #f4f4f4;
-    --nav-bg-color: #2c3e50;
+    --background-color: #bef0ff;
+    --nav-bg-color: #005acd;
     --nav-text-color: #ffffff;
   }
   
@@ -26,10 +26,20 @@
   /* Navigation Styles */
   nav {
     background-color: var(--nav-bg-color);
-    padding: 1rem;
+    padding: 10px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-  
+  nav .navbar-logo {
+    font-size: 1.8rem;
+    color: var(--nav-text-color);
+    font-weight: bold;
+    text-decoration: none;
+    }
+
+  /* not using ul and li right now
   nav ul {
     list-style-type: none;
     display: flex;
@@ -38,7 +48,7 @@
   nav li {
     margin-right: 20px;
   }
-  
+  */
   nav a {
     color: var(--nav-text-color);
     text-decoration: none;
@@ -75,6 +85,9 @@
     .content-container {
       padding-left: 2rem; /* Smaller padding for mobile devices */
       padding-right: 2rem;
+    }
+    nav ul{
+      flex-direction: row;
     }
   }
   
@@ -178,9 +191,6 @@
     display: flex;
   }
   
-  .flex-column {
-    flex-direction: column;
-  }
   
   .justify-between {
     justify-content: space-between;
@@ -292,3 +302,4 @@
       color: black;
     }
   }
+  

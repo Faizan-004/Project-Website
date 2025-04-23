@@ -5,7 +5,7 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #bef0ff;
+    background-color: #f9f9f9;
   }
   
   /* Navbar styles */
@@ -13,7 +13,7 @@ body {
     background-color: #4CAF50;
     padding: 10px;
   }
-  
+
   /* Container for pet cards */
   .pets-list {
     padding: 20px;
