@@ -38,7 +38,12 @@
     font-weight: bold;
     text-decoration: none;
     }
-
+    nav .signin-link {
+      color: var(--nav-text-color);
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
   /* not using ul and li right now
   nav ul {
     list-style-type: none;

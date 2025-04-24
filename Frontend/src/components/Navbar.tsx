@@ -1,12 +1,14 @@
 // src/components/Navbar.tsx
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
  
 const Navbar: React.FC = () => {
+    const location = useLocation();
     return (
         <nav className="navbar-container">
             <Link to="/" className="navbar-logo">Pet Adoption Co.</Link> 
-            <Link to="/login" className="signin-link">Sign In</Link>
+            {location.pathname !== '/login' && (
+                <Link to="/login" className="signin-link">Sign In</Link>)}
         </nav>
     );
 };
