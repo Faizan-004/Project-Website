@@ -48,7 +48,7 @@ def create_adoption():
         print(f"Database error: {e}")
         return jsonify({'error': 'Database error'}), 500
 
-def update_approval():
+def update_approval_adoption():
     "Update the approval status of an adoption request"
     data = request.get_json()
     user_id = data.get('user_id')

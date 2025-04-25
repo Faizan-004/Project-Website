@@ -1,7 +1,7 @@
 from flask import Flask
 from flask_cors import CORS
 from pets import get_pets, pet_details, pet_filter, create_pet, delete_pet
-from adoption import create_adoption, update_approval, get_user_adoptions, get_all_adoptions
+from adoption import create_adoption, update_approval_adoption, get_user_adoptions, get_all_adoptions
 from bookmarks import add_bookmark, get_user_bookmarks, delete_bookmark
 from notifications import notification, get_notification
 from question import submit_questionnaire, update_approval, get_all_questionnaires, get_pending_questionnaires
@@ -37,7 +37,7 @@ def create_adopt():
 
 @app.route('/adoptions/approve', methods=['PUT'])
 def update_adopt():
-    return update_approval()
+    return update_approval_adoption()
 
 @app.route('/adoptions/<int:user_id>', methods=['GET'])
 def get_u_adoptions(user_id):
@@ -65,7 +65,7 @@ def add_notif():
 
 @app.route('/notifications/<int:user_id>', methods=['GET'])
 def get_u_notifs(user_id):
-    return get_notification()
+    return get_notification(user_id)
 
 @app.route('/questionnaire/', methods=['POST'])
 def sub_questionnaire():
