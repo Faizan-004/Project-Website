@@ -1,17 +1,13 @@
 #pylint: disable=duplicate-code
 #this was causing serious issues when it shouldn't
 import sqlite3
-from flask import Flask, request, jsonify
-
-
-app = Flask(__name__)
+from flask import request, jsonify
 
 def get_db_connection():
     conn = sqlite3.connect('pets_adoption.db')
     conn.row_factory = sqlite3.Row
     return conn
 
-@app.route('/adoptions/', methods=['POST'])
 def create_adoption():
     "Create a new adoption request with approval left empty (NULL)"
     data = request.get_json()
@@ -52,8 +48,7 @@ def create_adoption():
         print(f"Database error: {e}")
         return jsonify({'error': 'Database error'}), 500
 
-@app.route('/adoptions/approve', methods=['PUT'])
-def update_approval():
+def update_approval_adoption():
     "Update the approval status of an adoption request"
     data = request.get_json()
     user_id = data.get('user_id')
@@ -89,7 +84,6 @@ def update_approval():
         print(f"Database error: {e}")
         return jsonify({'error': 'Database error'}), 500
 
-@app.route('/adoptions/<int:user_id>', methods=['GET'])
 def get_user_adoptions(user_id):
     "Retrieve all adoption requests submitted by a specific user"
     try:
@@ -108,7 +102,6 @@ def get_user_adoptions(user_id):
         print(f"Database error: {e}")
         return jsonify({'error': 'Internal server error'}), 500
 
-@app.route('/adoptions/', methods=['GET'])
 def get_all_adoptions():
     "Retrieve all adoption requests"
     try:
@@ -126,6 +119,3 @@ def get_all_adoptions():
     except sqlite3.Error as e:
         print(f"Database error: {e}")
         return jsonify({'error': 'Internal server error'}), 500
-
-if __name__ == '__main__':
-    app.run(debug=True)

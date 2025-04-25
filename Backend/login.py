@@ -1,16 +1,12 @@
 import sqlite3
-from flask import Flask, jsonify, request
-import bcrypt
+from flask import jsonify, request
 
 def get_db_connection():
     conn = sqlite3.connect('pets_adoption.db')
     conn.row_factory = sqlite3.Row  # Allows accessing columns by name
     return conn
 
-
-app = Flask(__name__)
-@app.route('/login', methods=['POST'])
-def login():
+def logins():
     data = request.get_json()
     username = data.get('username')
     password = data.get('password')
@@ -27,9 +23,12 @@ def login():
         if user is None:
             return jsonify({'error': 'Invalid username or password'}), 401
 
-        # Check if the provided password matches the hashed password stored in the database
-        if bcrypt.checkpw(password.encode('utf-8'), user['password'].encode('utf-8')):
+        # Compare plain text passwords (not secure)
+        if password == user['password']:
+            if username == 'admin':
+                return jsonify({'message': 'Admin login successful'}), 200
             return jsonify({'message': 'Login successful'}), 200
+
         return jsonify({'error': 'Invalid username or password'}), 401
     except sqlite3.Error as e:
         print(f"An error occurred: {e}")

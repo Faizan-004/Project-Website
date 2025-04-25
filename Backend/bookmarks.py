@@ -1,10 +1,7 @@
 #pylint: disable=duplicate-code
 #this was causing serious issues when it shouldn't
 import sqlite3
-from flask import Flask, request, jsonify
-
-
-app = Flask(__name__)
+from flask import request, jsonify
 
 # Function to get the database connection
 def get_db_connection():
@@ -12,7 +9,6 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row
     return conn
 
-@app.route('/bookmarks/', methods=['POST'])
 def add_bookmark():
     "Add a bookmark for a user and a pet"
     user_id = request.json.get('user_id')
@@ -34,7 +30,6 @@ def add_bookmark():
         print(f"Database error: {e}")
         return jsonify({'error': 'Database insertion failed'}), 500
 
-@app.route('/bookmarks/<int:user_id>', methods=['GET'])
 def get_user_bookmarks(user_id):
     "Get all bookmarks for a specific user"
     try:
@@ -55,7 +50,6 @@ def get_user_bookmarks(user_id):
         print(f"Database error: {e}")
         return jsonify({'error': 'Internal Server Error'}), 500
 
-@app.route('/bookmarks/', methods=['DELETE'])
 def delete_bookmark():
     "Delete a bookmark for a user and a pet"
     user_id = request.json.get('user_id')
@@ -81,6 +75,3 @@ def delete_bookmark():
     except sqlite3.Error as e:
         print(f"Database error: {e}")
         return jsonify({'error': 'Database deletion failed'}), 500
-
-if __name__ == "__main__":
-    app.run(debug=True)

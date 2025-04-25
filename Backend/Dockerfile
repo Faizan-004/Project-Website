@@ -1,6 +1,21 @@
-FROM python:3.8-slim-buster
-WORKDIR /python-docker
-COPY requirements.txt requirements.txt
-RUN pip3 install -r requirements.txt
+# Use an official Python runtime as a parent image
+FROM python:3.9-slim
+
+# Set the working directory in the container
+WORKDIR /app
+
+# Copy the current directory contents into the container at /app
 COPY . .
-CMD [ "python3", "-m" , "flask", "run", "--host=0.0.0.0"]
+
+# Install the required Python packages
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Expose the port the app runs on (Flask default port is 5000)
+EXPOSE 5000
+
+# Define environment variable for Flask
+ENV FLASK_APP=main.py
+ENV FLASK_RUN_HOST=0.0.0.0
+
+# Run the Flask application
+CMD ["flask", "run"]

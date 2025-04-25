@@ -1,13 +1,12 @@
 import sqlite3
-from flask import Flask, request, jsonify
-app = Flask(__name__)
+from flask import request, jsonify
+
 
 def get_db_connection():
     conn = sqlite3.connect('pets_adoption.db')
     conn.row_factory = sqlite3.Row
     return conn
 
-@app.route('/notifications/', methods=['POST'])
 def notification():
     n_type = request.args.get('n_type')
     user_id = request.args.get('user_id')
@@ -69,7 +68,6 @@ def notification():
         print(f"Error inserting notification: {e}")
         return jsonify({'error': 'Database insertion failed'}), 500
 
-@app.route('/notifications/<int:user_id>', methods=['GET'])
 def get_notification(user_id):
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -85,6 +83,3 @@ def get_notification(user_id):
         return jsonify({'error': 'Internal Server Error'}), 500
     finally:
         conn.close()
-
-if __name__ == "__main__":
-    app.run(debug=True)
