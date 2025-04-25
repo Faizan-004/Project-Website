@@ -1,13 +1,11 @@
 import sqlite3
-from flask import Flask, request, jsonify
+from flask import request, jsonify
 
-app = Flask(__name__)
 def get_db_connection():
     conn = sqlite3.connect('pets_adoption.db')
     conn.row_factory = sqlite3.Row
     return conn
 
-@app.route('/questionnaire/', methods=['POST'])
 def submit_questionnaire():
     """
     Submit a questionnaire for a user and auto-approve based on conditions.
@@ -57,7 +55,6 @@ def submit_questionnaire():
         print(f"Database error: {e}")
         return jsonify({'error': 'Database error'}), 500
 
-@app.route('/questionnaire/<int:user_id>', methods=['PUT'])
 def update_approval(user_id):
     """
     Update the approval status of a questionnaire for a specific user.
@@ -92,7 +89,6 @@ def update_approval(user_id):
         print(f"Database error: {e}")
         return jsonify({'error': 'Database error'}), 500
 
-@app.route('/questionnaire/', methods=['GET'])
 def get_all_questionnaires():
     """
     Retrieve all questionnaire submissions from the database.
@@ -113,7 +109,6 @@ def get_all_questionnaires():
         print(f"Database error: {e}")
         return jsonify({'error': 'Internal Server Error'}), 500
 
-@app.route('/questionnaire/pending', methods=['GET'])
 def get_pending_questionnaires():
     """
     Retrieve all questionnaires that have no approval decision yet (approval is NULL).
@@ -133,6 +128,3 @@ def get_pending_questionnaires():
     except sqlite3.Error as e:
         print(f"Database error: {e}")
         return jsonify({'error': 'Internal Server Error'}), 500
-
-if __name__ == '__main__':
-    app.run(debug=True)

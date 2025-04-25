@@ -1,6 +1,6 @@
 # pylint: disable=redefined-outer-name
 import pytest
-from notifications import app
+from main import app
 
 @pytest.fixture
 def client_fixture():
