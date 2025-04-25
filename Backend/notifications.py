@@ -1,5 +1,5 @@
 import sqlite3
-from flask import Flask, request, jsonify
+from flask import request, jsonify
 
 
 def get_db_connection():

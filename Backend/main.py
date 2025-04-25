@@ -1,12 +1,36 @@
 from flask import Flask
 from flask_cors import CORS
 from flasgger import Swagger
-from pets import get_pets, pet_details, pet_filter, create_pet, delete_pet
-from adoption import create_adoption, update_approval_adoption, get_user_adoptions, get_all_adoptions
-from bookmarks import add_bookmark, get_user_bookmarks, delete_bookmark
-from notifications import notification, get_notification
-from question import submit_questionnaire, update_approval, get_all_questionnaires, get_pending_questionnaires
+from pets import (
+    get_pets, 
+    pet_details, 
+    pet_filter, 
+    create_pet, 
+    delete_pet
+)
+from adoption import (
+    create_adoption, 
+    update_approval_adoption, 
+    get_user_adoptions, 
+    get_all_adoptions
+)
+from bookmarks import (
+    add_bookmark, 
+    get_user_bookmarks, 
+    delete_bookmark
+)
+from notifications import (
+    notification, 
+    get_notification
+)
+from question import (
+    submit_questionnaire, 
+    update_approval, 
+    get_all_questionnaires, 
+    get_pending_questionnaires
+)
 from login import logins
+
 
 app = Flask(__name__)
 
@@ -112,7 +136,7 @@ def one_pet(pet_id):
 
 @app.route('/api/pets', methods=['GET'])
 def filter_all():
-   """
+    """
     Filter pets based on user input
     ---
     parameters:
@@ -179,7 +203,7 @@ def filter_all():
               type: string
               example: Internal Server Error
     """
-   return pet_filter()
+    return pet_filter()
 
 @app.route('/api/pets', methods=['POST'])
 def add_pet():
