@@ -2,31 +2,31 @@ from flask import Flask
 from flask_cors import CORS
 from flasgger import Swagger
 from pets import (
-    get_pets, 
-    pet_details, 
-    pet_filter, 
-    create_pet, 
+    get_pets,
+    pet_details,
+    pet_filter,
+    create_pet,
     delete_pet
 )
 from adoption import (
-    create_adoption, 
-    update_approval_adoption, 
-    get_user_adoptions, 
+    create_adoption,
+    update_approval_adoption,
+    get_user_adoptions,
     get_all_adoptions
 )
 from bookmarks import (
-    add_bookmark, 
-    get_user_bookmarks, 
+    add_bookmark,
+    get_user_bookmarks,
     delete_bookmark
 )
 from notifications import (
-    notification, 
+    notification,
     get_notification
 )
 from question import (
-    submit_questionnaire, 
-    update_approval, 
-    get_all_questionnaires, 
+    submit_questionnaire,
+    update_approval,
+    get_all_questionnaires,
     get_pending_questionnaires
 )
 from login import logins
