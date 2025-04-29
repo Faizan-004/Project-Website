@@ -1,40 +1,50 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 const LoginPage: React.FC = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const navigate = useNavigate();
 
-  // Handle login form submission
+  //login method
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    const loginData = {username, password};
+    
     // Simple validation (can be expanded as needed)
-    if (!username || !password) {
+    /*if (!username || !password) {
       setError('Please enter both username and password.');
       return;
-    }
+    }*/
 
     // Example login process (replace with your actual login logic)
     try {
       // Assuming an API call here (replace this with your actual login request)
-      const response = await fetch('/login', {
+      const response = await fetch('http://localhost:5000/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify(loginData),
       });
 
-      if (!response.ok) {
-        throw new Error('Invalid username or password');
+      if (response.ok) {
+        const result = await response.json();
+        alert(result.message) // success message
+        //---------------------------//
+        // this is where a redirection will happen -----------------------------
+      } else {
+        const result = await response.json();
+        setError(result.message);
       }
-
+    } catch (error) {
+        setError('An error occurred. Please try again later.');
+    }
+/*
       // If login is successful, navigate to the dashboard
       navigate('/dashboard');
     } catch (err) {
       setError('Invalid username or password');
     }
+    */
   };
 
   return (

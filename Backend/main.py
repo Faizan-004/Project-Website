@@ -1,6 +1,7 @@
-from flask import Flask
+from flask import Flask, jsonify
 from flask_cors import CORS
 from flasgger import Swagger
+import sqlite3
 from pets import (
     get_pets,
     pet_details,
@@ -370,5 +371,15 @@ def pending_questionnaire():
 def login_function():
     return logins()
 
+@app.route('/test-db', methods=['GET'])
+def test_db():
+    conn = sqlite3.connect('pets_adoption.db')
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM users")
+    users = cursor.fetchall()
+    conn.close()
+    return jsonify(users)
+
+
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, host='0.0.0.0', port= 5000)
