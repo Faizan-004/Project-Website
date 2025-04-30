@@ -18,6 +18,7 @@ const LoginPage = () => {
 
       if (response.status === 200) {
         // Handle success (e.g., redirect or show message)
+        window.location.href = '/';  // Redirect to home page
         setMessage(response.data.message); // "Login successful"
       } else {
         setError('An unexpected error occurred. Please try again.');
