@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, session
 from flask_cors import CORS
 from flasgger import Swagger
 import sqlite3
@@ -38,6 +38,7 @@ app = Flask(__name__)
 CORS(app)
 
 swagger = Swagger(app)
+app.secret_key = "group19"
 
 @app.route('/api/pets/all', methods=['GET'])
 def all_pets():
@@ -371,6 +372,16 @@ def pending_questionnaire():
 def login_function():
     return logins()
 
+@app.route('/api/session', methods=['GET'])
+def check_session():
+  if 'user_id' in session:
+    return jsonify({'message': f"Logged in as {session['username']}"})
+  return jsonify({'message': 'Not logged in'}), 401
+
+@app.route('/api/logout', methods=['POST'])
+def logout():
+  session.clear()
+  return jsonify({'message': 'Logged out successfully'}), 200
 @app.route('/test-db', methods=['GET'])
 def test_db():
     conn = sqlite3.connect('pets_adoption.db')

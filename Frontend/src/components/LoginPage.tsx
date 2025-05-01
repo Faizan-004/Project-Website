@@ -10,25 +10,22 @@ const LoginPage = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+  
     try {
       const response = await axios.post('http://localhost:5000/login', {
         username,
         password
-      });
-
+      }, { withCredentials: true });  // Add withCredentials here
+  
       if (response.status === 200) {
-        // Handle success (e.g., redirect or show message)
         window.location.href = '/';  // Redirect to home page
-        setMessage(response.data.message); // "Login successful"
+        setMessage(response.data.message);
       } else {
         setError('An unexpected error occurred. Please try again.');
       }
     } catch (err: unknown) {
-      // Type the error as AxiosError, so we can access .response
       if (axios.isAxiosError(err)) {
         if (err.response) {
-          // If the error response is from the backend (e.g., 400, 401)
           setError(err.response.data.error || 'Invalid credentials');
         } else {
           setError('Network error or server is down.');
@@ -38,6 +35,7 @@ const LoginPage = () => {
       }
     }
   };
+  
 
   return (
     <div>
