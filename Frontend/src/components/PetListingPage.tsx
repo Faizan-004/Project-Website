@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import PetCard from '../components/PetCard'; // adjust path if needed
+import PetCard from '../components/PetCard';
 
-// ✅ Step 1: Pet interface goes here
 interface Pet {
   id: number;
   name: string;
   breed: string;
   age: number;
   description: string;
-  imageUrl: string;          // used by PetCard
-  picture_url?: string;      // from backend
+  imageUrl: string;
+  picture_url?: string;
 }
 
 const PetListingPage: React.FC = () => {
   const [pets, setPets] = useState<Pet[]>([]);
+  const userId = 1; // temporary placeholder
 
   useEffect(() => {
     fetch('http://localhost:5000/api/pets/all')
@@ -25,28 +25,34 @@ const PetListingPage: React.FC = () => {
         }));
         setPets(mappedPets);
       })
-      .catch(err => {
-        console.error('Error fetching pets:', err);
-      });
+      .catch(err => console.error('Error fetching pets:', err));
   }, []);
+
+  const handleBookmark = (petId: number) => {
+    fetch('http://localhost:5000/api/bookmarks', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user_id: userId, pet_id: petId })
+    })
+      .then(res => res.json())
+      .then(data => console.log('Bookmark response:', data))
+      .catch(err => console.error('Error bookmarking pet:', err));
+  };
 
   return (
     <div className="pet-listing-page">
       <h2>Pets Available for Adoption</h2>
-      {pets.length === 0 ? (
-        <p>No pets found.</p>
-      ) : (
-        <div className="pet-list" style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
-          {pets.map(pet => (
-            <PetCard
-              key={pet.id}
-              pet={pet}
-              onAdopt={(id) => console.log(`Adopt pet ${id}`)}
-              onBookmark={(id) => console.log(`Bookmark pet ${id}`)}
-            />
-          ))}
-        </div>
-      )}
+      <div className="pet-list" style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+        {pets.map(pet => (
+          <PetCard
+            key={pet.id}
+            pet={pet}
+            onAdopt={(id) => console.log(`Adopt pet ${id}`)}
+            onBookmark={handleBookmark}
+            showBookmark={true}
+          />
+        ))}
+      </div>
     </div>
   );
 };
