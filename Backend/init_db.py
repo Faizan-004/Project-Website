@@ -57,9 +57,9 @@ def create_tables(conn):
 def insert_sample_pets(conn):
     cursor = conn.cursor()
     pet_data=[
-    {"id": 1, "name": "Fluffy", "breed": "cat", "age": 7, "temperament": 2, "picture_url": "url1"},
-    {"id": 2, "name": "Stella", "breed": "lab", "age": 1, "temperament": 7, "picture_url": "url2"},
-    {"id": 3, "name": "Frank", "breed": "husky", "age": 4, "temperament": 5, "picture_url": "url3"}]
+    {"id": 1, "name": "Fluffy", "breed": "cat", "age": 7, "temperament": 2, "picture_url": "fluffy.jpg"},
+    {"id": 2, "name": "Stella", "breed": "lab", "age": 1, "temperament": 7, "picture_url": "stella.jpg"},
+    {"id": 3, "name": "Frank", "breed": "husky", "age": 4, "temperament": 5, "picture_url": "frank.jpg"}]
 
     values = [
         (pet["name"], pet["breed"], pet["age"], pet["temperament"], pet["picture_url"])

@@ -15,13 +15,25 @@ def get_pets():
     try:
         cursor.execute("SELECT * FROM pets")
         pets = cursor.fetchall()
-        pet_list = [dict(row) for row in pets]  # Convert to list of dictionaries
+
+        pet_list = []
+        for row in pets:
+            pet = dict(row)
+
+            # Ensure picture_url is a non-empty string
+            pic = pet.get('picture_url', '').strip()
+            pet['picture_url'] = pic if pic else 'placeholder.jpg'
+
+            pet_list.append(pet)
+
         return jsonify(pet_list), 200
+
     except sqlite3.Error as e:
         print(f"An error occurred: {e}")
         return jsonify({'error': 'Internal Server Error'}), 500
     finally:
         conn.close()
+
 
 #returning pet by specific ID
 def pet_details(pet_id):
