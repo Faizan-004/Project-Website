@@ -60,7 +60,7 @@ const App: React.FC = () => {
           <Routes>
             <Route path="/" element={<PetListingPage />} />
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/pet/:petId" element={<PetDetailPage />} />
+            <Route path="/pets/:petId" element={<PetDetailPage />} />
             <Route path="/questionnaire" element={<QuestionnairePage />} />
             <Route path="/bookmarks" element={<BookmarkPage />} />
             <Route path="/adopt" element={<AdoptionPage />} />

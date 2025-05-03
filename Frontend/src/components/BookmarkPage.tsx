@@ -8,43 +8,77 @@ interface Pet {
   age: number;
   description: string;
   imageUrl: string;
-  picture_url?: string;
+  pictureUrl: string;
 }
 
 const BookmarkPage: React.FC = () => {
   const [bookmarkedPets, setBookmarkedPets] = useState<Pet[]>([]);
-  const userId = 1; // temporary hardcoded user
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/bookmarks/${userId}`)
-      .then(res => res.json())
-      .then(data => {
-        const mappedPets = data.map((pet: any) => ({
-          ...pet,
-          imageUrl: pet.picture_url || 'fluffy.jpg',
-        }));
-        setBookmarkedPets(mappedPets);
+    // Fetch the list of bookmarked pet IDs
+    fetch('http://localhost:5000/bookmarks', {
+      method: 'GET',
+      credentials: 'include', // send session cookie
+    })
+      .then(res => {
+        // Log the raw response to inspect it
+        console.log('Raw response:', res);
+        
+        // Check if the response is successful (status code 200)
+        if (!res.ok) {
+          throw new Error('Failed to fetch bookmarks');
+        }
+        return res.json(); // Parse as JSON
       })
-      .catch(err => console.error('Failed to fetch bookmarks', err));
+      .then(bookmarks => {
+        console.log('Fetched bookmarks:', bookmarks); // Log the bookmark data
+
+        // If bookmarks are available, fetch the pet details for each bookmark
+        if (bookmarks.length > 0) {
+          const petRequests = bookmarks.map((bookmark: { pet_id: number }) =>
+            fetch(`http://localhost:5000/api/pets/${bookmark.pet_id}`)
+              .then(res => res.json())
+              .then(pet => ({
+                ...pet,
+                imageUrl: pet.pictureUrl, // Assuming pictureUrl is the correct key
+              }))
+          );
+
+          // Wait for all pet data to be fetched
+          Promise.all(petRequests)
+            .then(pets => {
+              console.log('Fetched pets:', pets); // Log the fetched pets data
+              setBookmarkedPets(pets); // Set the fetched pet details
+            })
+            .catch(err => {
+              console.error('Error fetching pet details:', err);
+              setBookmarkedPets([]); // Set empty array on error
+            });
+        } else {
+          setBookmarkedPets([]); // No bookmarks available
+        }
+      })
+      .catch(err => {
+        console.error('Error fetching bookmarks:', err);
+        setBookmarkedPets([]); // Set empty array on error
+      });
   }, []);
 
   return (
-    <div className="bookmark-container">
+    <div className="bookmark-page">
       <h2>Your Bookmarked Pets</h2>
-      {bookmarkedPets.length === 0 ? (
-        <p>You have no bookmarks yet.</p>
-      ) : (
-        <div className="pet-list" style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
-          {bookmarkedPets.map((pet) => (
-            <PetCard
-              key={pet.id}
-              pet={pet}
-              onAdopt={(id) => console.log(`Adopt pet ${id}`)}
-              showBookmark={false}
-            />
-          ))}
-        </div>
-      )}
+      <div
+        className="pet-list"
+        style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}
+      >
+        {bookmarkedPets.length === 0 ? (
+          <p>You have no bookmarks yet.</p>
+        ) : (
+          bookmarkedPets.map(pet => (
+            <PetCard key={pet.id} pet={pet} />
+          ))
+        )}
+      </div>
     </div>
   );
 };

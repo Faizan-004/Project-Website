@@ -1,7 +1,7 @@
 """main.py"""
 # pylint: disable=too-many-lines
 import sqlite3
-from flask import Flask, jsonify, session
+from flask import Flask, jsonify, session, request
 from flask_cors import CORS
 from flasgger import Swagger
 from pets import (
@@ -20,7 +20,8 @@ from adoption import (
 from bookmarks import (
     add_bookmark,
     get_user_bookmarks,
-    delete_bookmark
+    delete_bookmark,
+    is_bookmarked
 )
 from notifications import (
     notification,
@@ -508,10 +509,10 @@ responses:
 
     return get_all_adoptions()
 
-@app.route('/bookmarks/', methods=['POST'])
+@app.route('/bookmarks', methods=['POST'])
 def add_a_bookmark():
     """
-Add a bookmark for a user and a pet
+Add a bookmark for the currently logged-in user
 ---
 consumes:
   - application/json
@@ -522,12 +523,8 @@ parameters:
     schema:
       type: object
       required:
-        - user_id
         - pet_id
       properties:
-        user_id:
-          type: integer
-          example: 1
         pet_id:
           type: integer
           example: 10
@@ -544,7 +541,14 @@ responses:
         pet_id:
           type: integer
   400:
-    description: Missing user_id or pet_id
+    description: Missing pet_id
+    schema:
+      type: object
+      properties:
+        error:
+          type: string
+  401:
+    description: User not logged in
     schema:
       type: object
       properties:
@@ -558,20 +562,14 @@ responses:
         error:
           type: string
 """
-
     return add_bookmark()
 
-@app.route('/bookmarks/<int:user_id>', methods=['GET'])
-def get_u_bookmark(user_id):
+
+@app.route('/bookmarks', methods=['GET'])
+def get_my_bookmarks():
     """
-Retrieve all bookmarks for a specific user
+Retrieve all bookmarks for the currently logged-in user
 ---
-parameters:
-  - name: user_id
-    in: path
-    type: integer
-    required: true
-    description: ID of the user
 responses:
   200:
     description: List of bookmarks
@@ -579,6 +577,13 @@ responses:
       type: array
       items:
         type: object
+  401:
+    description: User not logged in
+    schema:
+      type: object
+      properties:
+        error:
+          type: string
   404:
     description: No bookmarks found for user
     schema:
@@ -594,13 +599,15 @@ responses:
         error:
           type: string
 """
+    if 'user_id' not in session:
+        return jsonify({'error': 'User not logged in'}), 401
+    return get_user_bookmarks(session['user_id'])
 
-    return get_user_bookmarks(user_id)
 
-@app.route('/bookmarks/', methods=['DELETE'])
+@app.route('/bookmarks', methods=['DELETE'])
 def del_bookmark():
     """
-Delete a bookmark for a user and a pet
+Delete a bookmark for the currently logged-in user
 ---
 consumes:
   - application/json
@@ -611,12 +618,8 @@ parameters:
     schema:
       type: object
       required:
-        - user_id
         - pet_id
       properties:
-        user_id:
-          type: integer
-          example: 2
         pet_id:
           type: integer
           example: 7
@@ -629,7 +632,14 @@ responses:
         message:
           type: string
   400:
-    description: Missing user_id or pet_id
+    description: Missing pet_id
+    schema:
+      type: object
+      properties:
+        error:
+          type: string
+  401:
+    description: User not logged in
     schema:
       type: object
       properties:
@@ -650,8 +660,51 @@ responses:
         error:
           type: string
 """
-
     return delete_bookmark()
+
+@app.route('/bookmarks/check', methods=['GET'])
+def check_bookmark():
+    """
+    Check if a specific pet is bookmarked by the current user
+    ---
+    parameters:
+      - in: query
+        name: pet_id
+        required: true
+        type: integer
+    responses:
+      200:
+        description: Bookmark status
+        schema:
+          type: object
+          properties:
+            isBookmarked:
+              type: boolean
+      400:
+        description: Missing pet_id
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+      401:
+        description: User not logged in
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+      500:
+        description: Database error
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+    """
+    return is_bookmarked()
+
+
 
 @app.route('/notifications/', methods=['POST'])
 def add_notif():

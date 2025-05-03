@@ -21,8 +21,8 @@ def get_pets():
             pet = dict(row)
 
             # Ensure picture_url is a non-empty string
-            pic = pet.get('picture_url', '').strip()
-            pet['picture_url'] = pic if pic else 'placeholder.jpg'
+            pic = pet.get('pictureUrl', '').strip()
+            pet['pictureUrl'] = pic if pic else 'placeholder.jpg'
 
             pet_list.append(pet)
 

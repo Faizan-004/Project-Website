@@ -65,7 +65,7 @@ def insert_sample_pets(conn):
     {"id": 2, "name": "Stella", "breed": "lab", "age": 1,
      "temperament": 7, "picture_url": "stella.jpg"},
     {"id": 3, "name": "Frank", "breed": "husky", "age": 4,
-     "temperament": 5, "picture_url": "frank.jpg"}]
+     "temperament": 5, "picture_url": "frank.jpeg"}]
 
     values = [
         (pet["name"], pet["breed"], pet["age"], pet["temperament"], pet["picture_url"])
