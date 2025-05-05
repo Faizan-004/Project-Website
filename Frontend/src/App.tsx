@@ -1,8 +1,6 @@
-import React from 'react';
-import { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import axios from 'axios';
-
 
 // Importing pages/components
 import LoginPage from './components/LoginPage';
@@ -12,16 +10,18 @@ import QuestionnairePage from './components/QuestionnairePage';
 import BookmarkPage from './components/BookmarkPage';
 import AdoptionPage from './components/AdoptionPage';
 import NotificationPage from './components/NotificationPage';
-import { Link } from 'react-router-dom';
 
 const App: React.FC = () => {
-  const [userStatus, setUserStatus] = useState<string>('')
+  const [userStatus, setUserStatus] = useState<string>('');
+
   useEffect(() => {
     const checkSession = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/session', { withCredentials: true });
+        const response = await axios.get('http://localhost:5000/api/session', {
+          withCredentials: true,
+        });
         setUserStatus(response.data.message);
-      } catch (err){
+      } catch (err) {
         setUserStatus('Not logged in');
       }
     };
@@ -31,8 +31,8 @@ const App: React.FC = () => {
   const handleLogout = async () => {
     try {
       await axios.post('http://localhost:5000/api/logout', {}, { withCredentials: true });
-      setUserStatus('Not logged in');  // Reset session status
-      window.location.href = '/login';  // Redirect to login page
+      setUserStatus('Not logged in');
+      window.location.href = '/login';
     } catch (err) {
       console.error('Logout error:', err);
     }
@@ -48,7 +48,7 @@ const App: React.FC = () => {
               {userStatus === 'Not logged in' ? (
                 <li><Link to="/login">Login</Link></li>
               ) : (
-                <li><button onClick={handleLogout}>Logout</button></li>  // Show logout button if logged in
+                <li><button onClick={handleLogout}>Logout</button></li>
               )}
               <li><Link to="/bookmarks">Bookmarks</Link></li>
               <li><Link to="/notifications">Notifications</Link></li>
@@ -61,7 +61,7 @@ const App: React.FC = () => {
             <Route path="/" element={<PetListingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/pets/:petId" element={<PetDetailPage />} />
-            <Route path="/questionnaire" element={<QuestionnairePage />} />
+            <Route path="/questionnaire/:petId" element={<QuestionnairePage />} />
             <Route path="/bookmarks" element={<BookmarkPage />} />
             <Route path="/adopt" element={<AdoptionPage />} />
             <Route path="/notifications" element={<NotificationPage />} />

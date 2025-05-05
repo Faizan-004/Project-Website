@@ -31,11 +31,12 @@ def create_tables(conn):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS questionnaire (
             user_id INTEGER,
+            pet_id INTEGER,
             age INTEGER,
             ownedpetbefore INTEGER,
             govid INTEGER,
             address TEXT,
-            approval INTEGER 
+            approval INTEGER
         )
     ''')
     cursor.execute('''

@@ -1,7 +1,7 @@
 """main.py"""
 # pylint: disable=too-many-lines
 import sqlite3
-from flask import Flask, jsonify, session, request
+from flask import Flask, jsonify, session, request, send_from_directory
 from flask_cors import CORS
 from flasgger import Swagger
 from pets import (
@@ -37,6 +37,7 @@ from login import logins
 
 
 app = Flask(__name__)
+app.config['UPLOAD_FOLDER'] = 'uploads'
 
 CORS(app, supports_credentials=True, origins=["http://localhost:5173"])
 
@@ -805,68 +806,68 @@ responses:
 @app.route('/questionnaire/', methods=['POST'])
 def sub_questionnaire():
     """
-Submit a questionnaire for a user and auto-approve based on conditions
----
-parameters:
-  - name: user_id
-    in: body
-    type: integer
-    required: true
-    description: ID of the user
-  - name: age
-    in: body
-    type: integer
-    required: true
-    description: Age of the user
-  - name: ownedpetbefore
-    in: body
-    type: boolean
-    required: true
-    description: Whether the user has owned a pet before
-  - name: govid
-    in: body
-    type: string
-    required: true
-    description: Government-issued ID of the user
-  - name: address
-    in: body
-    type: string
-    required: true
-    description: Address of the user
-responses:
-  201:
-    description: Questionnaire submitted successfully, auto-approval set
-    schema:
-      type: object
-      properties:
-        message:
-          type: string
-        approval:
-          type: string
-  400:
-    description: Missing required fields
-    schema:
-      type: object
-      properties:
-        error:
-          type: string
-  409:
-    description: Questionnaire already submitted for this user
-    schema:
-      type: object
-      properties:
-        error:
-          type: string
-  500:
-    description: Database error
-    schema:
-      type: object
-      properties:
-        error:
-          type: string
-"""
-
+    Submit a questionnaire for a user and auto-approve based on conditions
+    --- 
+    parameters:
+      - name: user_id
+        in: body
+        type: integer
+        required: true
+        description: ID of the user
+      - name: age
+        in: body
+        type: integer
+        required: true
+        description: Age of the user
+      - name: ownedpetbefore
+        in: body
+        type: boolean
+        required: true
+        description: Whether the user has owned a pet before
+      - name: govid
+        in: body
+        type: string
+        required: true
+        description: Government-issued ID of the user
+      - name: address
+        in: body
+        type: string
+        required: true
+        description: Address of the user
+    responses:
+      201:
+        description: Questionnaire submitted successfully, auto-approval set
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+            approval:
+              type: string
+      400:
+        description: Missing required fields
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+      409:
+        description: Questionnaire already submitted for this user
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+      500:
+        description: Database error
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+    """
     return submit_questionnaire()
+
 
 @app.route('/questionnaire/<int:user_id>', methods=['PUT'])
 def up_approval(user_id):
@@ -1029,30 +1030,40 @@ responses:
 @app.route('/api/session', methods=['GET'])
 def check_session():
     """
-Check the current session to see if the user is logged in.
----
-responses:
-  200:
-    description: The user is logged in
-    schema:
-      type: object
-      properties:
-        message:
-          type: string
-          example: 'Logged in as username'
-  401:
-    description: The user is not logged in
-    schema:
-      type: object
-      properties:
-        message:
-          type: string
-          example: 'Not logged in'
-"""
-
+    Check the current session to see if the user is logged in.
+    ---
+    responses:
+      200:
+        description: Session status retrieved successfully
+        schema:
+          type: object
+          properties:
+            is_logged_in:
+              type: boolean
+              example: true
+            user_id:
+              type: integer
+              example: 1
+            username:
+              type: string
+              example: "johndoe"
+      401:
+        description: User is not logged in
+        schema:
+          type: object
+          properties:
+            is_logged_in:
+              type: boolean
+              example: false
+    """
     if 'user_id' in session:
-        return jsonify({'message': f"Logged in as {session['username']}"})
-    return jsonify({'message': 'Not logged in'}), 401
+        return jsonify({
+            'is_logged_in': True,
+            'user_id': session['user_id'],
+            'username': session.get('username')
+        })
+    return jsonify({'is_logged_in': False}), 200
+
 
 @app.route('/api/logout', methods=['POST'])
 def logout():
@@ -1090,6 +1101,9 @@ def test_db():
     conn.close()
     return jsonify(users)
 
+@app.route('/uploads/<filename>')
+def uploaded_file(filename):
+    return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port= 5000)

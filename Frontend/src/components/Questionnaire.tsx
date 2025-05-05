@@ -1,41 +1,77 @@
-// src/components/Questionnaire.tsx
-import React, { useState } from 'react';
+import React from 'react';
 
-const Questionnaire: React.FC = () => {
-    const [responses, setResponses] = useState<string>('');
-
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        
-        const data = { user_id: 1, responses }; // Adjust with real user_id logic
-
-        fetch('/api/questionnaire', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(data),
-        })
-        .then((response) => {
-            if (response.ok) {
-                alert('Questionnaire submitted for approval!');
-            }
-        })
-        .catch((error) => console.error('Error submitting questionnaire:', error));
-    };
-
-    return (
-        <form onSubmit={handleSubmit}>
-            <h2>Adoption Questionnaire</h2>
-            <textarea
-                value={responses}
-                onChange={(e) => setResponses(e.target.value)}
-                placeholder="Describe your experience with pets"
-                required
-            />
-            <button type="submit">Submit Questionnaire</button>
-        </form>
-    );
+interface Props {
+  formData: {
+    age: string;
+    ownedpetbefore: string; // 'yes' or 'no' for radio button values
+    govid: File | null; // govid will be a File object for file upload
+    address: string;
+  };
+  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  petId: string | undefined;
+  petName: string; // Accept pet name as prop
 }
+
+const Questionnaire: React.FC<Props> = ({ formData, onChange, onSubmit, petId, petName }) => {
+  return (
+    <form onSubmit={onSubmit} style={{ maxWidth: '500px', margin: '0 auto' }}>
+      <h2>Adoption Questionnaire for {petName}</h2> {/* Display pet's name here */}
+
+      <label>Age:</label>
+      <input
+        type="number"
+        name="age"
+        value={formData.age}
+        onChange={onChange}
+        required
+      />
+
+      <label>Have you owned a pet before?</label>
+      <div>
+        <label>
+          <input
+            type="radio"
+            name="ownedpetbefore"
+            value="yes"
+            onChange={onChange}
+            checked={formData.ownedpetbefore === 'yes'}
+          />
+          Yes
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="ownedpetbefore"
+            value="no"
+            onChange={onChange}
+            checked={formData.ownedpetbefore === 'no'}
+          />
+          No
+        </label>
+      </div>
+
+      <label>Government ID:</label>
+      <input
+        type="file"
+        name="govid"
+        onChange={onChange}
+        required
+      />
+
+      <label>Address:</label>
+      <textarea
+        name="address"
+        value={formData.address}
+        onChange={onChange}
+        required
+      />
+
+      <button type="submit" style={{ marginTop: '1rem' }}>
+        Submit Questionnaire
+      </button>
+    </form>
+  );
+};
 
 export default Questionnaire;

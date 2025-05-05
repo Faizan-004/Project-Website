@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 
 interface Pet {
   id: number;
@@ -12,13 +12,14 @@ interface Pet {
 
 const PetDetailPage: React.FC = () => {
   const { petId } = useParams();
+  const navigate = useNavigate();
   const [pet, setPet] = useState<Pet | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isBookmarked, setIsBookmarked] = useState<boolean>(false);
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
+  const [userId, setUserId] = useState<number | null>(null);
   const [flashMessage, setFlashMessage] = useState<string | null>(null);
 
-  // Fetch pet data
   useEffect(() => {
     fetch(`http://localhost:5000/api/pets/${petId}`)
       .then(res => {
@@ -35,8 +36,9 @@ const PetDetailPage: React.FC = () => {
     })
       .then(res => res.json())
       .then(async data => {
-        if (data.message && data.message.startsWith('Logged in')) {
+        if (data.is_logged_in) {
           setIsLoggedIn(true);
+          setUserId(data.user_id);
   
           try {
             const res = await fetch(`http://localhost:5000/bookmarks/check?pet_id=${petId}`, {
@@ -47,13 +49,12 @@ const PetDetailPage: React.FC = () => {
               const result = await res.json();
               setIsBookmarked(result.isBookmarked);
             } else {
-              // Gracefully handle cases like "pet not bookmarked" or "no bookmarks"
               const errorData = await res.json();
               console.log('Bookmark status not confirmed:', errorData.error);
-              setIsBookmarked(false);  // assume not bookmarked if unclear
+              setIsBookmarked(false);
             }
           } catch (err) {
-            console.error('Network or unexpected error during bookmark check:', err);
+            console.error('Bookmark check error:', err);
           }
   
         } else {
@@ -64,6 +65,7 @@ const PetDetailPage: React.FC = () => {
         console.error('Session check error:', err);
       });
   }, [petId]);
+  
 
   const showMessage = (msg: string) => {
     setFlashMessage(msg);
@@ -87,13 +89,10 @@ const PetDetailPage: React.FC = () => {
     })
       .then(async res => {
         const result = await res.json();
-        console.log('Bookmark response:', result.status, result);
-
         if (res.ok) {
           setIsBookmarked(!isBookmarked);
           showMessage(isBookmarked ? 'Bookmark removed.' : 'Pet bookmarked!');
         } else {
-          // Handle known cases gracefully
           if (res.status === 409 && method === 'POST') {
             showMessage('Pet already bookmarked.');
             setIsBookmarked(true);
@@ -111,13 +110,18 @@ const PetDetailPage: React.FC = () => {
       });
   };
 
-
   const handleAdopt = () => {
-    if (!isLoggedIn) {
+    if (!isLoggedIn || !userId || !pet) {
       showMessage('You must be logged in to apply for adoption.');
       return;
     }
-    alert('Redirecting to adoption form...');
+
+    navigate('/questionnaire/${pet.id}', {
+      state: {
+        userId: userId,
+        pet: pet,
+      },
+    });
   };
 
   if (error) return <div>Error: {error}</div>;
