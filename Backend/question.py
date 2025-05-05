@@ -1,17 +1,24 @@
+"""question.py"""
+# pylint: disable=line-too-long
+# pylint: disable=too-many-return-statements
+# pylint: disable=simplifiable-if-expression
 import sqlite3
-from flask import request, jsonify, session, current_app
-from werkzeug.utils import secure_filename
 import os
 import time
+from flask import request, jsonify, session, current_app
+from werkzeug.utils import secure_filename
+
 
 UPLOAD_FOLDER = 'uploads'
 ALLOWED_EXTENSIONS = {'pdf', 'png', 'jpg', 'jpeg'}
 
 def allowed_file(filename):
+    "allow file"
     return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 def get_db_connection():
+    "db conn"
     conn = sqlite3.connect('pets_adoption.db')
     conn.row_factory = sqlite3.Row
     return conn
@@ -77,7 +84,7 @@ def submit_questionnaire():
             conn.close()
             return jsonify({'error': 'You have already submitted for this pet'}), 409
 
-        cursor.execute(''' 
+        cursor.execute('''
             INSERT INTO questionnaire (user_id, pet_id, age, ownedpetbefore, govid, address, approval)
             VALUES (?, ?, ?, ?, ?, ?, ?)
         ''', (user_id, pet_id, age, ownedpetbefore_bool, filepath, address, auto_approval))

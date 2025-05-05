@@ -1,7 +1,7 @@
 """main.py"""
 # pylint: disable=too-many-lines
 import sqlite3
-from flask import Flask, jsonify, session, request, send_from_directory
+from flask import Flask, jsonify, session, send_from_directory
 from flask_cors import CORS
 from flasgger import Swagger
 from pets import (

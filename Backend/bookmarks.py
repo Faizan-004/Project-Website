@@ -1,3 +1,4 @@
+# pylint: disable=too-many-lines
 import sqlite3
 from flask import request, jsonify, session
 
