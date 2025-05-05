@@ -25,7 +25,9 @@ def get_db_connection():
 
 def submit_questionnaire():
     """
-    Submit a questionnaire 
+    Submit a questionnaire for a user and auto-approve based on conditions.
+    If the user is under 18, does not upload a government ID, or does not have an address,
+    the approval will be set to 0. Otherwise, it will be set to None (Pending).
     """
     if 'user_id' not in session:
         return jsonify({'error': 'User is not logged in'}), 401
