@@ -1,7 +1,9 @@
+"""database initialization"""
 # pylint: disable=redefined-outer-name
 import sqlite3
 
 def create_tables(conn):
+    """create"""
     cursor = conn.cursor()
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS pets (
@@ -29,11 +31,12 @@ def create_tables(conn):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS questionnaire (
             user_id INTEGER,
+            pet_id INTEGER,
             age INTEGER,
             ownedpetbefore INTEGER,
             govid INTEGER,
             address TEXT,
-            approval INTEGER 
+            approval INTEGER
         )
     ''')
     cursor.execute('''
@@ -55,11 +58,15 @@ def create_tables(conn):
     conn.commit()
 
 def insert_sample_pets(conn):
+    """sample data to use for testing"""
     cursor = conn.cursor()
     pet_data=[
-    {"id": 1, "name": "Fluffy", "breed": "cat", "age": 7, "temperament": 2, "picture_url": "url1"},
-    {"id": 2, "name": "Stella", "breed": "lab", "age": 1, "temperament": 7, "picture_url": "url2"},
-    {"id": 3, "name": "Frank", "breed": "husky", "age": 4, "temperament": 5, "picture_url": "url3"}]
+    {"id": 1, "name": "Fluffy", "breed": "cat", "age": 7,
+     "temperament": 2, "picture_url": "fluffy.jpg"},
+    {"id": 2, "name": "Stella", "breed": "lab", "age": 1,
+     "temperament": 7, "picture_url": "stella.jpg"},
+    {"id": 3, "name": "Frank", "breed": "husky", "age": 4,
+     "temperament": 5, "picture_url": "frank.jpeg"}]
 
     values = [
         (pet["name"], pet["breed"], pet["age"], pet["temperament"], pet["picture_url"])
@@ -72,6 +79,7 @@ def insert_sample_pets(conn):
 
     conn.commit()
 def insert_sample_users(conn):
+    """more samples"""
     user_data= [
         {"username": "alice", "password": "password123"},
         {"username": "bob", "password": "hunter2"},

@@ -18,4 +18,4 @@ ENV FLASK_APP=main.py
 ENV FLASK_RUN_HOST=0.0.0.0
 
 # Run the Flask application
-CMD ["flask", "run"]
+CMD ["python3", "main.py"]

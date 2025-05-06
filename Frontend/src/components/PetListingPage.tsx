@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import PetCard from '../components/PetCard';
 
 interface Pet {
   id: number;
@@ -6,7 +7,8 @@ interface Pet {
   breed: string;
   age: number;
   description: string;
-  picture_url?: string;
+  imageUrl: string;
+  pictureUrl: string;
 }
 
 const PetListingPage: React.FC = () => {
@@ -16,33 +18,28 @@ const PetListingPage: React.FC = () => {
     fetch('http://localhost:5000/api/pets/all')
       .then(res => res.json())
       .then(data => {
-        console.log('Fetched pets:', data);
-        setPets(data);
+        console.log('Fetched pet data:', data);
+
+        const mappedPets = data.map((pet: any) => ({
+          ...pet,
+          imageUrl: pet.pictureUrl,
+        }));
+        setPets(mappedPets);
       })
-      .catch(err => {
-        console.error('Error fetching pets:', err);
-      });
+      .catch(err => console.error('Error fetching pets:', err));
   }, []);
 
   return (
     <div className="pet-listing-page">
       <h2>Pets Available for Adoption</h2>
-      {pets.length === 0 ? (
-        <p>No pets found.</p>
-      ) : (
-        <ul className="pet-list">
-          {pets.map(pet => (
-            <li key={pet.id}>
-              <h3>{pet.name}</h3>
-              <p>{pet.breed} - {pet.age} years old</p>
-              <p>{pet.description}</p>
-              {pet.picture_url && (
-                <img src={pet.picture_url} alt={`${pet.name}`} style={{ width: '150px' }} />
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+      <div
+        className="pet-list"
+        style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}
+      >
+        {pets.map(pet => (
+          <PetCard key={pet.id} pet={pet} />
+        ))}
+      </div>
     </div>
   );
 };

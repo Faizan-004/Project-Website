@@ -1,5 +1,6 @@
 import sqlite3
-from flask import jsonify, request
+from flask import jsonify, request, session
+
 
 def get_db_connection():
     conn = sqlite3.connect('pets_adoption.db')
@@ -17,7 +18,7 @@ def logins():
     conn = get_db_connection()
     cursor = conn.cursor()
     try:
-        cursor.execute("SELECT password FROM users WHERE username = ?", (username,))
+        cursor.execute("SELECT id, password FROM users WHERE username = ?", (username,))
         user = cursor.fetchone()
 
         if user is None:
@@ -25,6 +26,10 @@ def logins():
 
         # Compare plain text passwords (not secure)
         if password == user['password']:
+            # Store the user ID in the session for persistence
+            session['user_id'] = user['id']
+            session['username'] = username  # Store username if needed
+
             if username == 'admin':
                 return jsonify({'message': 'Admin login successful'}), 200
             return jsonify({'message': 'Login successful'}), 200
